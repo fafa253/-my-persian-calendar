@@ -483,32 +483,3 @@ body {
   padding-top: 15px;
 }
 
-
-/* نوار RGB باریک دور دفترچه */
-
-.calendar {
-  border: 2px solid #ff36c7 !important;
-  animation: rgbBorderColor 8s linear infinite;
-  box-shadow: 0 12px 35px #98745b22;
-}
-
-@keyframes rgbBorderColor {
-  0% {
-    border-color: #ff36c7;
-  }
-  20% {
-    border-color: #9b55ff;
-  }
-  40% {
-    border-color: #32cfff;
-  }
-  60% {
-    border-color: #36ffad;
-  }
-  80% {
-    border-color: #ffdf45;
-  }
-  100% {
-    border-color: #ff36c7;
-  }
-}
