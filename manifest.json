@@ -1,9 +1,10 @@
 
 {
-  "name": "دفترچه تقویم من",
-  "short_name": "تقویم من",
+  "name": "دفترچه روزهای من",
+  "short_name": "دفترچه من",
   "description": "دفترچه تقویم شمسی و یادداشت‌های روزانه",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f5e9dd",
   "theme_color": "#f5e9dd",
@@ -11,9 +12,9 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "assets/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "https://raw.githubusercontent.com/fafa253/-my-persian-calendar/main/file_00000000764c821084c916331d9cc84e.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
