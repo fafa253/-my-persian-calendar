@@ -1229,3 +1229,17 @@ body.night-mode::before {
     filter: brightness(.9);
   }
 }
+/* جای ثابت گنجشک در گوشه چپ */
+
+.sky-controls {
+  position: absolute !important;
+  left: 0 !important;
+  right: auto !important;
+  top: 5px !important;
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+.bird-perch {
+  flex-shrink: 0;
+}
