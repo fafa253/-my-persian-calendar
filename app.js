@@ -402,21 +402,8 @@ setInterval(() => {
 
 // ===== گنجشک کوچولو =====
 
-const birdPerch = document.createElement("div");
-birdPerch.className = "bird-perch";
 
-birdPerch.innerHTML = `
-  <div class="bird">
-    <div class="bird-tail"></div>
-    <div class="bird-body"></div>
-    <div class="bird-wing"></div>
-    <div class="bird-head"></div>
-    <div class="bird-eye"></div>
-    <div class="bird-beak"></div>
-  </div>
-`;
-
-skyControls.append(birdPerch, themePicker);
+skyControls.append(themePicker);
 topSection.appendChild(skyControls);
 // ===== ستاره‌های چشمک‌زن در سراسر آسمان =====
 
