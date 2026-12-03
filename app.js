@@ -418,6 +418,28 @@ birdPerch.innerHTML = `
 
 skyControls.append(birdPerch, themePicker);
 topSection.appendChild(skyControls);
+// ===== ستاره‌های چشمک‌زن در سراسر آسمان =====
+
+const nightStars = document.createElement("div");
+nightStars.className = "night-stars";
+document.body.appendChild(nightStars);
+
+for (let i = 0; i < 75; i++) {
+  const star = document.createElement("span");
+  star.className = "background-star";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+
+  star.style.animationDuration = (1.2 + Math.random() * 3) + "s";
+  star.style.animationDelay = (Math.random() * 4) + "s";
+
+  const size = 1 + Math.random() * 2.5;
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+
+  nightStars.appendChild(star);
+}
 render();
 
 if ("serviceWorker" in navigator) {
