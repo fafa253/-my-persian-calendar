@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7eee5">
+  <title>دفترچه روزهای من</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="top">
+      <h1>دفترچه روزهای من</h1>
+      <p>هر روز، یک صفحه تازه برای زندگی 🌷</p>
+    </header>
+
+    <section class="calendar">
+
+      <div class="month-heading">
+        <div class="month-decoration">✿</div>
+        <h2 id="month-title">فروردین</h2>
+        <p>روزهای قشنگ زندگی من</p>
+      </div>
+
+      <div class="month-header">
+        <button id="prev" aria-label="هفته قبل">❮</button>
+        <span>ورق زدن هفته</span>
+        <button id="next" aria-label="هفته بعد">❯</button>
+      </div>
+
+      <div id="week-grid" class="week-grid"></div>
+
+    </section>
+  </main>
+
+  <div id="season-effects"></div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,484 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Noto+Nastaliq+Urdu:wght@400;700&family=Reem+Kufi:wght@400;500;700&family=Vazirmatn:wght@400;500;700&display=swap');
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Vazirmatn', sans-serif;
+  background: #f5e9dd;
+  color: #59473e;
+  overflow-x: hidden;
+  transition: background 1s ease;
+}
+
+.app {
+  max-width: 700px;
+  margin: auto;
+  padding: 24px 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.top h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+  color: #795b4b;
+}
+
+.top p {
+  color: #a58b7a;
+  font-size: 13px;
+}
+
+.calendar {
+  background: #fffaf3;
+  padding: 20px 14px;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #98745b22;
+  border: 1px solid #ead8c7;
+}
+
+/* عنوان مستقل ماه */
+
+.month-heading {
+  text-align: center;
+  margin: 8px 0 24px;
+  padding: 15px 10px 20px;
+  border-bottom: 1px solid #eee1d5;
+  animation: appear .7s ease;
+}
+
+.month-decoration {
+  color: #c28c70;
+  font-size: 30px;
+  margin-bottom: 7px;
+  animation: flower 4s ease-in-out infinite;
+}
+
+.month-heading h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #95664f;
+  margin: 0;
+}
+
+.month-heading p {
+  font-size: 12px;
+  color: #b49a87;
+  margin-top: 9px;
+}
+
+.month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 16px;
+}
+
+.month-header span {
+  color: #a58b7a;
+  font-size: 12px;
+}
+
+.month-header button {
+  border: none;
+  background: #ead9c9;
+  color: #795b4b;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.month-header button:active {
+  transform: scale(.9);
+}
+
+.week-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-card {
+  background: #fff;
+  border: 1px solid #eee1d5;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 3px 8px #00000008;
+  animation: appear .5s ease both;
+}
+
+.day-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.day-card textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: #fffdf9;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #59473e;
+  line-height: 2;
+}
+
+.friday {
+  background: #f7eee9;
+  border-color: #e8d2c8;
+}
+
+.friday .day-title {
+  color: #b46d64;
+}
+
+#season-effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  top: -40px;
+  animation: fall linear infinite;
+  opacity: .7;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flower {
+  0%, 100% {
+    transform: rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.12);
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 18px 12px;
+  }
+
+  .calendar {
+    padding: 16px 10px;
+  }
+}
+
+/* انیمیشن ورق خوردن دفتر */
+
+.calendar {
+  perspective: 1200px;
+}
+
+.week-grid {
+  transform-origin: center;
+  transform-style: preserve-3d;
+}
+
+.week-grid.turn-next {
+  animation: flipNext .65s ease-in-out;
+}
+
+.week-grid.turn-prev {
+  animation: flipPrev .65s ease-in-out;
+}
+
+@keyframes flipNext {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+
+  45% {
+    transform: rotateY(-35deg);
+    opacity: .35;
+  }
+
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes flipPrev {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+
+  45% {
+    transform: rotateY(35deg);
+    opacity: .35;
+  }
+
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.day-card {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .week-grid.turn-next,
+  .week-grid.turn-prev {
+    animation: none;
+  }
+}
+
+/* شفافیت لطیف صفحه‌های دفتر */
+
+.calendar {
+  background: rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.day-card {
+  background: rgba(255, 252, 247, 0.62);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.day-card textarea {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* پروانه متحرک روزهای یادداشت‌دار */
+
+.note-flower {
+  display: inline-block;
+  margin: 0 6px;
+  font-size: 19px;
+  vertical-align: middle;
+  animation: butterflyFly 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.note-flower[hidden] {
+  display: none;
+}
+
+@keyframes butterflyFly {
+  0%, 100% {
+    transform: translateY(0) rotate(-12deg) scale(1);
+  }
+
+  25% {
+    transform: translateY(-3px) rotate(8deg) scale(1.08);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(-5deg) scale(1);
+  }
+
+  75% {
+    transform: translateY(-2px) rotate(10deg) scale(1.08);
+  }
+}
+
+/* آیکون قفل یادداشت */
+
+.note-lock {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 13px;
+  vertical-align: middle;
+  animation: lockAppear 0.3s ease;
+}
+
+.note-lock[hidden] {
+  display: none;
+}
+
+@keyframes lockAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ظاهر عنوان روز هنگام لمس */
+
+.day-title {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* یادداشت قفل‌شده */
+
+.day-card.locked-day textarea {
+  cursor: default;
+  opacity: 0.85;
+}
+
+/* شفاف شدن فاصله بین روزها */
+
+.week-grid {
+  background: transparent !important;
+  gap: 12px;
+}
+
+.day-card {
+  position: relative;
+  z-index: 1;
+}
+
+/* عبور برگ‌ها از فضای خالی بین روزها */
+#season-effects {
+  z-index: 0;
+  pointer-events: none;
+}
+
+#season-effects .particle {
+  z-index: 0;
+}
+
+/* فنر فلزی دفترچه */
+
+.calendar {
+  position: relative;
+  padding-right: 32px;
+  overflow: visible;
+}
+
+/* حلقه‌های فنر */
+.calendar::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 5px;
+  bottom: 18px;
+  width: 20px;
+  z-index: 5;
+  pointer-events: none;
+
+  background:
+    repeating-radial-gradient(
+      ellipse 9px 13px at center,
+      transparent 0 4px,
+      #777 4.5px 5.5px,
+      #f5f5f5 6px 7px,
+      #999 7.5px 8.5px,
+      transparent 9px
+    );
+
+  background-size: 20px 30px;
+  background-repeat: repeat-y;
+}
+
+/* سوراخ‌های کاغذ کنار فنر */
+.calendar::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  bottom: 18px;
+  width: 5px;
+  z-index: 4;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(100, 75, 55, 0.35) 0 2px,
+      transparent 2.5px
+    );
+
+  background-size: 5px 30px;
+  background-repeat: repeat-y;
+}
+
+/* منوی انتخاب فونت */
+
+.font-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px auto;
+  padding: 10px 14px;
+  width: fit-content;
+  max-width: 90%;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.font-picker label {
+  font-size: 13px;
+  color: #765d54;
+}
+
+.font-picker select {
+  font-family: inherit;
+  font-size: 13px;
+  color: #765d54;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #e8d5ca;
+  border-radius: 10px;
+  padding: 8px;
+  outline: none;
+}
+
+/* فونت تمام یادداشت‌ها */
+
+.day-card textarea {
+  font-family: var(--note-font, "Vazirmatn", sans-serif) !important;
+}
+
+.day-card textarea {
+  line-height: 2.2;
+}
+
+.day-card textarea[style*="Noto Nastaliq"] {
+  padding-top: 15px;
+}
