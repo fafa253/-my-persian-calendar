@@ -390,52 +390,6 @@ body {
   overflow: visible;
 }
 
-/* RGB Neon Calendar Spring */
-
-.calendar::before {
-  content: "";
-  position: absolute;
-  top: 18px;
-  right: 5px;
-  bottom: 18px;
-  width: 20px;
-  z-index: 5;
-  pointer-events: none;
-
-  background:
-    repeating-radial-gradient(
-      ellipse 9px 13px at center,
-      transparent 0 3px,
-      #ffffff 3.5px 4.5px,
-      #ff00ff 5px 6px,
-      #00ffff 6.5px 7.5px,
-      transparent 8px
-    );
-
-  background-size: 20px 30px;
-  background-repeat: repeat-y;
-
-  animation: springGlow 4s linear infinite;
-}
-
-@keyframes springGlow {
-  0% {
-    filter: hue-rotate(0deg) drop-shadow(0 0 5px #ff00ff);
-  }
-  25% {
-    filter: hue-rotate(90deg) drop-shadow(0 0 7px #00ffff);
-  }
-  50% {
-    filter: hue-rotate(180deg) drop-shadow(0 0 7px #00ff66);
-  }
-  75% {
-    filter: hue-rotate(270deg) drop-shadow(0 0 7px #ff00ff);
-  }
-  100% {
-    filter: hue-rotate(360deg) drop-shadow(0 0 5px #ff00ff);
-  }
-}
-
 /* سوراخ‌های کاغذ کنار فنر */
 .calendar::after {
   content: "";
