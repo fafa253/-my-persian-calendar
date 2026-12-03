@@ -1105,3 +1105,87 @@ body.night-mode .sky-controls {
     font-size: 22px;
   }
 }
+/* ===== شیشه‌ای شدن دفترچه در شب ===== */
+
+body.night-mode .calendar {
+  background: rgba(20, 30, 52, 0.38) !important;
+  border: 1px solid rgba(210, 220, 255, 0.22);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow: 0 10px 35px #00000022;
+}
+
+body.night-mode .day-card {
+  background: rgba(55, 70, 105, 0.35) !important;
+  border: 1px solid rgba(220, 225, 255, 0.22);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+body.night-mode .day-card textarea {
+  background: rgba(15, 25, 45, 0.55) !important;
+  color: #fff4ff;
+}
+/* ===== آسمان پرستاره تمام صفحه ===== */
+
+body.night-mode::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white 98%, transparent),
+    radial-gradient(2px 2px at 30% 70%, #e8ddff 98%, transparent),
+    radial-gradient(3px 3px at 60% 35%, white 98%, transparent),
+    radial-gradient(2px 2px at 85% 80%, #fff1c9 98%, transparent),
+    radial-gradient(2px 2px at 45% 15%, white 98%, transparent),
+    radial-gradient(2px 2px at 75% 55%, #e8ddff 98%, transparent);
+
+  background-size: 190px 190px, 230px 230px, 170px 170px,
+                   210px 210px, 250px 250px, 180px 180px;
+
+  animation: nightStars 5s ease-in-out infinite alternate;
+}
+
+@keyframes nightStars {
+  from {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-12px);
+  }
+}
+.cloud {
+  display: none !important;
+}
+/* ===== مرتب کردن عنوان ماه ===== */
+
+.month-heading {
+  margin: 0 auto 8px !important;
+  padding: 5px 8px !important;
+  min-height: unset !important;
+}
+
+.month-heading .month-decoration {
+  margin: 0 !important;
+  line-height: 1.2;
+}
+
+.month-heading h2 {
+  margin: 3px 0 !important;
+  line-height: 1.5;
+}
+
+.month-heading p {
+  margin: 2px 0 0 !important;
+  line-height: 1.5;
+}
+
+.month-header {
+  margin-top: 5px !important;
+}
