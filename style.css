@@ -271,9 +271,9 @@ body {
 /* شفافیت لطیف صفحه‌های دفتر */
 
 .calendar {
-  background: rgba(255, 255, 255, 0.30);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
 }
 
 .day-card {
