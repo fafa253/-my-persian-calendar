@@ -326,7 +326,9 @@ const skyScene = document.createElement("div");
 skyScene.className = "sky-scene";
 
 skyScene.innerHTML = `
-  <div class="sun"></div>
+  <div class="sun">
+    <span class="sun-face">⌣</span>
+  </div>
   <div class="moon">🌙</div>
   <div class="cloud cloud-one"></div>
   <div class="cloud cloud-two"></div>
@@ -335,25 +337,27 @@ skyScene.innerHTML = `
 
 const stars = skyScene.querySelector(".stars");
 
-for (let i = 0; i < 16; i++) {
+for (let i = 0; i < 45; i++) {
   const star = document.createElement("span");
   star.className = "sky-star";
-  star.style.left = (Math.random() * 95) + "%";
-  star.style.top = (Math.random() * 75) + "%";
-  star.style.animationDelay = (Math.random() * 3) + "s";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
   stars.appendChild(star);
 }
 
 topSection.prepend(skyScene);
 
 
-// ===== انتخاب حالت شب و روز =====
+// ===== گوشه اختصاصی گنجشک و تغییر تم =====
+
+const skyControls = document.createElement("div");
+skyControls.className = "sky-controls";
 
 const themePicker = document.createElement("div");
 themePicker.className = "theme-picker";
 
 themePicker.innerHTML = `
-  <span>آسمان دفترچه من</span>
   <select id="theme-mode" aria-label="انتخاب تم">
     <option value="auto">خودکار 🌗</option>
     <option value="day">روز ☀️</option>
@@ -361,11 +365,10 @@ themePicker.innerHTML = `
   </select>
 `;
 
-topSection.appendChild(themePicker);
-
 const themeSelect = themePicker.querySelector("select");
 
 const savedTheme = localStorage.getItem("my-calendar-theme") || "auto";
+
 themeSelect.value = ["auto", "day", "night"].includes(savedTheme)
   ? savedTheme
   : "auto";
@@ -375,8 +378,6 @@ function applyTheme() {
 
   if (mode === "auto") {
     const hour = new Date().getHours();
-
-    // از ساعت ۷ صبح تا ۷ عصر، حالت روز
     mode = hour >= 7 && hour < 19 ? "day" : "night";
   }
 
@@ -394,15 +395,12 @@ themeSelect.addEventListener("change", () => {
 
 applyTheme();
 
-// بررسی تغییر ساعت در حالت خودکار
 setInterval(() => {
-  if (themeSelect.value === "auto") {
-    applyTheme();
-  }
+  if (themeSelect.value === "auto") applyTheme();
 }, 60000);
 
 
-// ===== گنجشک کوچولوی دفترچه =====
+// ===== گنجشک کوچولو =====
 
 const birdPerch = document.createElement("div");
 birdPerch.className = "bird-perch";
@@ -416,10 +414,10 @@ birdPerch.innerHTML = `
     <div class="bird-eye"></div>
     <div class="bird-beak"></div>
   </div>
-  <span class="bird-caption">گنجشک کوچولوی من 🐦</span>
 `;
 
-fontPicker.after(birdPerch);
+skyControls.append(birdPerch, themePicker);
+topSection.appendChild(skyControls);
 render();
 
 if ("serviceWorker" in navigator) {
