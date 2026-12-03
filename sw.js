@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "persian-calendar-v4";
+const CACHE_NAME = "persian-calendar-v5";
 
 const BASE = self.registration.scope;
 
