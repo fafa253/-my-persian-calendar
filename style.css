@@ -1283,3 +1283,24 @@ body.night-mode .night-stars {
     box-shadow: 0 0 10px 3px #e4d8ff;
   }
 }
+/* انتقال گنجشک کنار عنوان ماه فقط با CSS */
+
+.sky-controls {
+  position: absolute !important;
+  top: 175px !important;
+  left: 8px !important;
+  right: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 3px !important;
+  z-index: 10;
+}
+
+@media (max-width: 480px) {
+  .sky-controls {
+    top: 165px !important;
+    left: 5px !important;
+  }
+}
