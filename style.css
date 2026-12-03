@@ -483,16 +483,14 @@ body {
   padding-top: 15px;
 }
 
-/* نوار نئونی RGB دور دفترچه */
+/* نوار نئونی باریک دور قاب دفترچه */
 
 .calendar {
   position: relative;
-  isolation: isolate;
   border: 1px solid transparent;
   background:
     linear-gradient(rgba(255,255,255,0.10), rgba(255,255,255,0.10)) padding-box,
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       #ff4fd8,
       #9b5cff,
       #35cfff,
@@ -500,15 +498,15 @@ body {
       #ffe45c,
       #ff4fd8
     ) border-box;
-  background-size: 100% 100%, 300% 300%;
-  animation: rgbBorder 8s linear infinite;
+  background-size: 100% 100%, 300% 100%;
+  animation: rgbBorder 7s linear infinite;
 }
 
 @keyframes rgbBorder {
-  0% {
-    background-position: 0% 50%;
+  from {
+    background-position: 0 0, 0% 50%;
   }
-  100% {
-    background-position: 300% 50%;
+  to {
+    background-position: 0 0, 300% 50%;
   }
 }
