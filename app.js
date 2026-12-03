@@ -203,7 +203,7 @@ function updateSeason() {
 
   const theme = themes[month] || themes[1];
 
-  document.body.style.background = theme.color;
+  document.body.style.setProperty("--season-color", theme.color);
   effects.innerHTML = "";
 
   for (let i = 0; i < 16; i++) {
