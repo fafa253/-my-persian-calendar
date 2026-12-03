@@ -897,3 +897,211 @@ body.night-mode .bird-caption {
     right: 20%;
   }
 }
+/* ===== چیدمان فشرده سربرگ ===== */
+
+.top {
+  padding-top: 5px !important;
+  margin-bottom: 12px;
+}
+
+.sky-scene {
+  height: 75px;
+  top: 0;
+  overflow: visible;
+}
+
+.sky-controls {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bird-perch {
+  width: 48px;
+  min-height: 42px;
+  height: 42px;
+  margin: 0;
+}
+
+.bird {
+  transform: scale(.75);
+  transform-origin: center;
+}
+
+.theme-picker {
+  margin: 0;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 0;
+}
+
+.theme-picker select {
+  max-width: 105px;
+  padding: 6px 5px;
+  font-size: 11px;
+}
+
+.theme-picker span,
+.bird-caption {
+  display: none;
+}
+
+/* عنوان بدون فضای خالی اضافی */
+
+.top h1 {
+  margin-top: 10px;
+}
+
+.month-heading {
+  margin-top: 5px;
+  margin-bottom: 14px;
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+
+.week-grid {
+  gap: 8px;
+}
+
+.day-card {
+  padding: 9px 11px;
+}
+
+.day-card textarea {
+  min-height: 62px;
+}
+
+/* ===== آسمان شب پرستاره ===== */
+
+body.night-mode {
+  background-color: #10182b !important;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 28% 35%, #e8ddff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 55% 18%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 78% 45%, #fff2c9 98%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 20%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 15% 70%, #e8ddff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 65% 80%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 42% 92%, #fff2c9 98%, transparent);
+  background-size:
+    180px 170px,
+    230px 210px,
+    190px 190px,
+    250px 220px,
+    210px 200px,
+    220px 190px,
+    200px 230px,
+    240px 210px;
+  background-attachment: fixed;
+}
+
+/* ستاره‌های متحرک روی تمام صفحه */
+
+body.night-mode::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #ffffffaa 98%, transparent),
+    radial-gradient(2px 2px at 75% 65%, #e6d9ffbb 98%, transparent),
+    radial-gradient(1px 1px at 45% 80%, #ffffffaa 98%, transparent);
+  background-size: 170px 180px, 210px 190px, 130px 160px;
+  animation: starDrift 18s linear infinite;
+}
+
+@keyframes starDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-35px); }
+}
+
+/* شفافیت کادرها با حفظ خوانایی */
+
+body.night-mode .calendar {
+  background: rgba(25, 35, 57, .78);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+body.night-mode .day-card {
+  background: rgba(42, 54, 79, .76);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-color: #7d8ba755;
+}
+
+body.night-mode .day-card textarea {
+  background: rgba(17, 26, 45, .72);
+}
+
+/* ===== خورشید خندان روز ===== */
+
+.sun {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: happySun 3s ease-in-out infinite;
+}
+
+.sun-face {
+  color: #a96828;
+  font-size: 24px;
+  font-weight: bold;
+  transform: rotate(180deg);
+  margin-top: -7px;
+}
+
+@keyframes happySun {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.08);
+  }
+}
+
+/* پرتوهای خورشید */
+
+.sun::before {
+  content: "✦";
+  position: absolute;
+  color: #ffc34f;
+  font-size: 65px;
+  z-index: -1;
+  animation: sunRays 8s linear infinite;
+}
+
+@keyframes sunRays {
+  to { transform: rotate(360deg); }
+}
+
+/* کنترل‌های گوشه در شب */
+
+body.night-mode .sky-controls {
+  filter: drop-shadow(0 2px 5px #0005);
+}
+
+/* موبایل */
+
+@media (max-width: 480px) {
+  .sky-controls {
+    right: 0;
+    top: 2px;
+    gap: 2px;
+  }
+
+  .theme-picker select {
+    max-width: 94px;
+    font-size: 10px;
+  }
+
+  .top h1 {
+    font-size: 22px;
+  }
+}
