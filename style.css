@@ -483,44 +483,32 @@ body {
   padding-top: 15px;
 }
 
-/* نوار RGB فقط دور قاب بیرونی */
+
+/* نوار RGB باریک دور دفترچه */
 
 .calendar {
-  position: relative;
-  isolation: isolate;
-  border: none !important;
-  overflow: visible !important;
+  border: 2px solid #ff36c7 !important;
+  animation: rgbBorderColor 8s linear infinite;
+  box-shadow: 0 12px 35px #98745b22;
 }
 
-.calendar::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border: 2px solid transparent;
-  border-radius: 20px;
-  background: linear-gradient(
-    90deg,
-    #ff36c7,
-    #9b55ff,
-    #32cfff,
-    #36ffad,
-    #ffdf45,
-    #ff36c7
-  ) border-box;
-
-  -webkit-mask:
-    linear-gradient(#fff 0 0) padding-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-
-  animation: rgbGlow 5s linear infinite;
-  pointer-events: none;
-  z-index: 20;
-}
-
-@keyframes rgbGlow {
-  to {
-    filter: hue-rotate(360deg);
+@keyframes rgbBorderColor {
+  0% {
+    border-color: #ff36c7;
+  }
+  20% {
+    border-color: #9b55ff;
+  }
+  40% {
+    border-color: #32cfff;
+  }
+  60% {
+    border-color: #36ffad;
+  }
+  80% {
+    border-color: #ffdf45;
+  }
+  100% {
+    border-color: #ff36c7;
   }
 }
