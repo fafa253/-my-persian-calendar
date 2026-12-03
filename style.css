@@ -457,4 +457,443 @@ body {
 .day-card textarea[style*="Noto Nastaliq"] {
   padding-top: 15px;
 }
+/* =================================
+   آسمان جادویی دفترچه
+================================= */
 
+body {
+  background: var(--season-color, #f5e9dd);
+}
+
+.top {
+  position: relative;
+  padding-top: 100px;
+}
+
+.top > *:not(.sky-scene) {
+  position: relative;
+  z-index: 2;
+}
+
+.sky-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 95px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #ffd36b;
+  top: 18px;
+  right: 22%;
+  box-shadow: 0 0 25px #ffd36b88;
+  animation: sunGlow 3s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+  50% {
+    box-shadow: 0 0 38px #ffd36baa;
+    transform: scale(1.07);
+  }
+}
+
+.cloud {
+  position: absolute;
+  width: 65px;
+  height: 19px;
+  background: #fff;
+  border-radius: 30px;
+  opacity: .85;
+  animation: cloudFloat 7s ease-in-out infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 27px;
+  height: 27px;
+  top: -13px;
+  right: 12px;
+}
+
+.cloud::after {
+  width: 22px;
+  height: 22px;
+  top: -9px;
+  left: 10px;
+}
+
+.cloud-one {
+  top: 45px;
+  left: 18%;
+}
+
+.cloud-two {
+  top: 15px;
+  left: 55%;
+  transform: scale(.7);
+  animation-delay: 2s;
+}
+
+@keyframes cloudFloat {
+  50% {
+    translate: 8px -5px;
+  }
+}
+
+/* ستاره‌های شب */
+
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.sky-star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff8c9;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff8c9;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .3;
+    transform: scale(.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.7);
+  }
+}
+
+/* ماه */
+
+.moon {
+  position: absolute;
+  top: 10px;
+  right: 22%;
+  font-size: 45px;
+  opacity: 0;
+  transform: rotate(-20deg);
+  transition: opacity 1s ease;
+}
+
+/* تغییر آسمان */
+
+body.night-mode .sun,
+body.night-mode .cloud {
+  opacity: 0;
+}
+
+body.night-mode .moon,
+body.night-mode .stars {
+  opacity: 1;
+}
+
+body.day-mode .moon,
+body.day-mode .stars {
+  opacity: 0;
+}
+
+body.night-mode .sky-scene {
+  background: radial-gradient(
+    ellipse at top,
+    #26365322,
+    transparent 75%
+  );
+}
+
+/* =================================
+   تم شب
+================================= */
+
+body.night-mode {
+  background: #10182b !important;
+  color: #e7e5f5;
+}
+
+body.night-mode .top h1 {
+  color: #f0d9ff;
+}
+
+body.night-mode .top p {
+  color: #b7b3d1;
+}
+
+body.night-mode .calendar {
+  background: rgba(31, 42, 65, .96);
+  border-color: #394663;
+  box-shadow: 0 12px 35px #00000055;
+}
+
+body.night-mode .month-heading {
+  border-color: #3b4660;
+}
+
+body.night-mode .month-heading h2 {
+  color: #e6c8ff;
+}
+
+body.night-mode .month-heading p,
+body.night-mode .month-header span {
+  color: #b5b4d2;
+}
+
+body.night-mode .month-decoration {
+  color: #d6b3f1;
+}
+
+body.night-mode .month-header button {
+  background: #394763;
+  color: #f0d9ff;
+}
+
+body.night-mode .day-card {
+  background: #26334b;
+  border-color: #46516d;
+  box-shadow: 0 3px 12px #00000022;
+}
+
+body.night-mode .day-title {
+  color: #eee5ff;
+}
+
+body.night-mode .day-card textarea {
+  background: #202c42;
+  color: #f2efff;
+}
+
+body.night-mode .day-card textarea::placeholder {
+  color: #9da8c0;
+}
+
+body.night-mode .friday {
+  background: #382e49;
+  border-color: #665176;
+}
+
+body.night-mode .friday .day-title {
+  color: #e5b9df;
+}
+
+body.night-mode .font-picker,
+body.night-mode .theme-picker {
+  background: #26334b;
+  border-color: #46516d;
+}
+
+body.night-mode .font-picker label,
+body.night-mode .theme-picker span {
+  color: #eee5ff;
+}
+
+body.night-mode .font-picker select,
+body.night-mode .theme-picker select {
+  background: #202c42;
+  color: #f2efff;
+  border-color: #596681;
+}
+
+/* =================================
+   انتخاب تم
+================================= */
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 95%;
+  margin: 12px auto;
+  padding: 9px 14px;
+  border-radius: 15px;
+  background: #ffffff77;
+  border: 1px solid #ffffff99;
+}
+
+.theme-picker span {
+  font-size: 12px;
+  color: #765d54;
+}
+
+.theme-picker select {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid #e8d5ca;
+  background: #fffaf3;
+  color: #765d54;
+  outline: none;
+}
+
+/* =================================
+   گنجشک کوچولوی متحرک
+================================= */
+
+.bird-perch {
+  position: relative;
+  width: 100%;
+  min-height: 85px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 5px auto 12px;
+}
+
+.bird {
+  position: relative;
+  width: 65px;
+  height: 52px;
+  animation: birdHop 4s ease-in-out infinite;
+}
+
+.bird-body {
+  position: absolute;
+  width: 39px;
+  height: 27px;
+  background: #bd8a63;
+  border-radius: 55% 50% 45% 55%;
+  left: 10px;
+  top: 20px;
+}
+
+.bird-head {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: #d6a477;
+  border-radius: 50%;
+  left: 31px;
+  top: 7px;
+  transform-origin: bottom center;
+  animation: birdHead 4s ease-in-out infinite;
+}
+
+.bird-eye {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #34251d;
+  border-radius: 50%;
+  left: 48px;
+  top: 17px;
+}
+
+.bird-beak {
+  position: absolute;
+  left: 54px;
+  top: 19px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 9px solid #e7ad55;
+}
+
+.bird-wing {
+  position: absolute;
+  width: 24px;
+  height: 17px;
+  background: #956747;
+  border-radius: 70% 30% 65% 35%;
+  left: 15px;
+  top: 23px;
+  transform-origin: 80% 20%;
+  animation: birdWing 3.5s ease-in-out infinite;
+}
+
+.bird-tail {
+  position: absolute;
+  left: 3px;
+  top: 29px;
+  width: 17px;
+  height: 8px;
+  background: #956747;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+
+@keyframes birdWing {
+  0%, 65%, 100% {
+    transform: rotate(0deg);
+  }
+  70% {
+    transform: rotate(-55deg) scaleY(.8);
+  }
+  75% {
+    transform: rotate(20deg);
+  }
+  80% {
+    transform: rotate(-45deg);
+  }
+  85% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes birdHead {
+  0%, 65%, 100% {
+    transform: rotate(0deg);
+  }
+  70%, 80% {
+    transform: rotate(-12deg);
+  }
+  85% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes birdHop {
+  0%, 65%, 100% {
+    transform: translateY(0);
+  }
+  70%, 80% {
+    transform: translateY(-4px);
+  }
+}
+
+.bird-caption {
+  font-size: 10px;
+  color: #ad8b78;
+  margin-top: 3px;
+}
+
+body.night-mode .bird-caption {
+  color: #c1b4d9;
+}
+
+@media (max-width: 480px) {
+  .top {
+    padding-top: 95px;
+  }
+
+  .sun {
+    right: 20%;
+  }
+
+  .moon {
+    right: 20%;
+  }
+}
