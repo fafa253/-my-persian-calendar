@@ -483,19 +483,20 @@ body {
   padding-top: 15px;
 }
 
-/* قاب نئونی RGB مستقل */
+/* نوار RGB فقط دور قاب بیرونی */
 
 .calendar {
   position: relative;
   isolation: isolate;
   border: none !important;
+  overflow: visible !important;
 }
 
 .calendar::after {
   content: "";
   position: absolute;
   inset: -2px;
-  padding: 2px;
+  border: 2px solid transparent;
   border-radius: 20px;
   background: linear-gradient(
     90deg,
@@ -505,22 +506,21 @@ body {
     #36ffad,
     #ffdf45,
     #ff36c7
-  );
-  background-size: 300% 100%;
-  animation: neonMove 6s linear infinite;
+  ) border-box;
 
   -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0) padding-box,
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 
+  animation: rgbGlow 5s linear infinite;
   pointer-events: none;
-  z-index: 10;
+  z-index: 20;
 }
 
-@keyframes neonMove {
+@keyframes rgbGlow {
   to {
-    background-position: 300% 50%;
+    filter: hue-rotate(360deg);
   }
 }
